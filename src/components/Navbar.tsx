@@ -24,16 +24,16 @@ export function Navbar({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) setIsOpen(false);
     };
-    const handleClickOutside = (e: MouseEvent) => {
+    const handleClickOutside = (e: PointerEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
         setIsOpen(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("pointerdown", handleClickOutside);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("pointerdown", handleClickOutside);
     };
   }, [isOpen]);
 
@@ -61,7 +61,7 @@ export function Navbar({
         {/* Brand Pill */}
         <Link
           href="/"
-          className="inline-flex items-center font-display text-[16px] sm:text-[18px] font-black uppercase tracking-tight text-[var(--fg)] border-[1.5px] border-[var(--fg)] rounded-[10px] px-3.5 py-1 hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors duration-200"
+          className="inline-flex items-center whitespace-nowrap font-display text-[16px] sm:text-[18px] font-black uppercase tracking-tight text-[var(--fg)] border-[1.5px] border-[var(--fg)] rounded-[10px] px-3.5 py-1 hover:bg-[var(--fg)] hover:text-[var(--bg)] transition-colors duration-200"
         >
           SHIVANG GUPTA
         </Link>
@@ -140,7 +140,7 @@ export function Navbar({
             {/* Footer Bar: Themes & Tools */}
             <div className="border-t border-[var(--line)] bg-[var(--surface)] p-3 flex flex-col gap-3 font-mono text-xs">
               {/* Theme Swatches */}
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[10px] uppercase tracking-wider text-[var(--muted)] font-black">
                   THEME
                 </span>

@@ -59,15 +59,15 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--fg)] transition-colors animate-page-enter">
+    <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--fg)] transition-colors">
       <Navbar
         onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
         onToggleTerminal={() => setIsTerminalOpen(!isTerminalOpen)}
       />
 
-      <main className="flex-1 mx-auto max-w-[1360px] w-full px-4 py-8 sm:px-6">
+      <main className="flex-1 mx-auto max-w-[1360px] w-full px-4 py-4 sm:py-8 sm:px-6">
         {/* Iconic CONTACT Particle Glyph Header */}
-        <div className="border-b border-[var(--line)] pb-4 mb-8">
+        <div className="border-b border-[var(--line)] pb-3 mb-6 sm:pb-4 sm:mb-8">
           <InteractiveGlyph text="CONTACT" subtext="DIRECT TRANSMISSION · INBOX ROUTED VIA SECURE PROTOCOL" />
           <div className="mt-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
             <div>
@@ -180,10 +180,10 @@ export default function ContactPage() {
               <span className="text-[11px] font-bold text-[var(--accent)] uppercase tracking-wider block mb-2">
                 Current Availability Timeline
               </span>
-              <h3 className="font-display text-2xl sm:text-3xl font-black text-white uppercase tracking-tight">
+              <h3 className="font-display text-2xl sm:text-3xl font-black text-[var(--fg)] uppercase tracking-tight">
                 2026 – 2027 Roles
               </h3>
-              <p className="mt-2 text-white/90 text-sm leading-relaxed font-sans">
+              <p className="mt-2 text-[var(--fg)]/90 text-sm leading-relaxed font-sans">
                 Open for full-time Software Engineer, AI/ML, and Full-Stack Developer opportunities. Available for immediate discussions and technical consultations.
               </p>
 
@@ -195,7 +195,7 @@ export default function ContactPage() {
 
             {/* Prominent Local Time Card with Big Seconds Readout */}
             <div className="border-b border-[var(--line)] pb-6 space-y-4">
-              <span className="text-[11px] font-bold text-white uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-[var(--fg)] uppercase tracking-wider block">
                 Coordinates &amp; Local Time
               </span>
 
@@ -216,16 +216,16 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-white text-sm pt-1">
-                <span className="text-[var(--muted)]">Location:</span>
-                <span className="font-bold text-white">Jaipur, Rajasthan · India</span>
+              <div className="flex items-center justify-between gap-3 text-[var(--fg)] text-sm pt-1">
+                <span className="text-[var(--muted)] shrink-0">Location:</span>
+                <span className="font-bold text-[var(--fg)] text-right">Jaipur, Rajasthan · India</span>
               </div>
 
-              <div className="flex items-center justify-between text-white text-sm">
-                <span className="text-[var(--muted)]">Direct Phone:</span>
+              <div className="flex items-center justify-between gap-3 text-[var(--fg)] text-sm">
+                <span className="text-[var(--muted)] shrink-0">Direct Phone:</span>
                 <a
                   href={`tel:${PERSONAL_INFO.phone}`}
-                  className="font-bold text-white hover:text-[var(--accent)] transition"
+                  className="font-bold text-[var(--fg)] hover:text-[var(--accent)] transition"
                 >
                   {PERSONAL_INFO.phone}
                 </a>
@@ -234,17 +234,17 @@ export default function ContactPage() {
 
             {/* Direct Email Address with Copy */}
             <div className="border-b border-[var(--line)] pb-6">
-              <span className="text-[11px] font-bold text-white uppercase tracking-wider block mb-2">
+              <span className="text-[11px] font-bold text-[var(--fg)] uppercase tracking-wider block mb-2">
                 Direct Inbox
               </span>
-              <div className="flex items-center justify-between rounded-xl bg-[var(--surface)] p-3.5 border border-[var(--line)]">
-                <span className="truncate text-white font-bold text-xs select-all">
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-[var(--surface)] p-3.5 border border-[var(--line)]">
+                <span className="min-w-0 truncate text-[var(--fg)] font-bold text-xs select-all">
                   {PERSONAL_INFO.email}
                 </span>
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="flex items-center gap-1.5 text-[var(--accent)] hover:underline ml-3 font-bold cursor-pointer"
+                  className="flex shrink-0 whitespace-nowrap items-center gap-1.5 text-[var(--accent)] hover:underline ml-3 font-bold cursor-pointer"
                 >
                   {copied ? (
                     <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -258,7 +258,7 @@ export default function ContactPage() {
 
             {/* Verified Public Channels (Platform Label on Left, URL on Right) */}
             <div>
-              <span className="text-[11px] font-bold text-white uppercase tracking-wider block mb-3">
+              <span className="text-[11px] font-bold text-[var(--fg)] uppercase tracking-wider block mb-3">
                 Verified Channels
               </span>
               <div className="flex flex-col">
@@ -267,12 +267,12 @@ export default function ContactPage() {
                   href={PERSONAL_INFO.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between py-3 border-b border-[var(--line)] text-white hover:text-[var(--accent)] transition group"
+                  className="flex items-center justify-between gap-3 py-3 border-b border-[var(--line)] text-[var(--fg)] hover:text-[var(--accent)] transition group"
                 >
-                  <span className="font-sans font-semibold text-sm text-[var(--fg)]">GitHub</span>
-                  <span className="font-mono text-xs text-[var(--muted)] group-hover:text-[var(--accent)] flex items-center gap-1.5 transition">
-                    <span>github.com/{PERSONAL_INFO.handle}</span>
-                    <ExternalLink className="h-3.5 w-3.5 opacity-70 group-hover:opacity-100 transition" />
+                  <span className="font-sans font-semibold text-sm text-[var(--fg)] shrink-0">GitHub</span>
+                  <span className="font-mono text-xs text-[var(--muted)] group-hover:text-[var(--accent)] flex min-w-0 items-center gap-1.5 transition">
+                    <span className="truncate">github.com/{PERSONAL_INFO.handle}</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-70 group-hover:opacity-100 transition" />
                   </span>
                 </a>
 
@@ -281,12 +281,12 @@ export default function ContactPage() {
                   href={PERSONAL_INFO.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between py-3 border-b border-[var(--line)] text-white hover:text-[var(--accent)] transition group"
+                  className="flex items-center justify-between gap-3 py-3 border-b border-[var(--line)] text-[var(--fg)] hover:text-[var(--accent)] transition group"
                 >
-                  <span className="font-sans font-semibold text-sm text-[var(--fg)]">LinkedIn</span>
-                  <span className="font-mono text-xs text-[var(--muted)] group-hover:text-[var(--accent)] flex items-center gap-1.5 transition">
-                    <span>linkedin.com/in/shivanggupta</span>
-                    <ExternalLink className="h-3.5 w-3.5 opacity-70 group-hover:opacity-100 transition" />
+                  <span className="font-sans font-semibold text-sm text-[var(--fg)] shrink-0">LinkedIn</span>
+                  <span className="font-mono text-xs text-[var(--muted)] group-hover:text-[var(--accent)] flex min-w-0 items-center gap-1.5 transition">
+                    <span className="truncate">linkedin.com/in/shivanggupta</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-70 group-hover:opacity-100 transition" />
                   </span>
                 </a>
 
@@ -295,12 +295,12 @@ export default function ContactPage() {
                   href="/Shivang_Gupta_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between py-3 border-b border-[var(--line)] text-white hover:text-[var(--accent)] transition group"
+                  className="flex items-center justify-between gap-3 py-3 border-b border-[var(--line)] text-[var(--fg)] hover:text-[var(--accent)] transition group"
                 >
-                  <span className="font-sans font-semibold text-sm text-[var(--accent)]">Résumé</span>
-                  <span className="font-mono text-xs text-[var(--accent)] group-hover:underline flex items-center gap-1.5 transition">
-                    <span>Download Verified PDF</span>
-                    <ExternalLink className="h-3.5 w-3.5 opacity-70 group-hover:opacity-100 transition" />
+                  <span className="font-sans font-semibold text-sm text-[var(--accent)] shrink-0">Résumé</span>
+                  <span className="font-mono text-xs text-[var(--accent)] group-hover:underline flex min-w-0 items-center gap-1.5 transition">
+                    <span className="truncate">Download Verified PDF</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-70 group-hover:opacity-100 transition" />
                   </span>
                 </a>
               </div>

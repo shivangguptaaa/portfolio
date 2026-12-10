@@ -231,6 +231,21 @@ body {
   width: 100%;
   height: 100%;
 }
+@media (max-width: 767px) {
+  .hero-glyph {
+    height: clamp(135px, 36vw, 180px);
+    margin-top: 4px;
+    margin-bottom: 12px;
+  }
+  .page-glyph {
+    height: clamp(86px, 24vw, 115px);
+    margin-top: 4px;
+    margin-bottom: 12px;
+  }
+  .contact-glyph {
+    height: clamp(120px, 34vw, 160px);
+  }
+}
 
 /* Where I've worked & About sections */
 .about-sec {
@@ -303,6 +318,25 @@ body {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-accent);
+}
+@media (max-width: 639px) {
+  .dtl > li {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 12px;
+    padding-bottom: 26px;
+  }
+  .dtl > li:before {
+    top: 52px;
+    left: 25px;
+  }
+  .dia {
+    width: 36px;
+    height: 36px;
+    margin: 8px 0 0 8px;
+  }
+  .dia span {
+    font-size: 9.5px;
+  }
 }
 .dtl .when {
   color: var(--accent);

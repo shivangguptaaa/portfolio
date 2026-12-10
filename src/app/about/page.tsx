@@ -142,9 +142,9 @@ export default function AboutPage() {
         onToggleTerminal={() => setIsTerminalOpen(!isTerminalOpen)}
       />
 
-      <main className="flex-1 mx-auto max-w-[1360px] w-full px-4 py-8 sm:px-6">
+      <main className="flex-1 mx-auto max-w-[1360px] w-full px-4 py-4 sm:py-8 sm:px-6">
         {/* 1. Interactive Canvas Glyph Header */}
-        <div className="border-b border-[var(--line)] pb-4 mb-10">
+        <div className="border-b border-[var(--line)] pb-3 mb-6 sm:pb-4 sm:mb-10">
           <InteractiveGlyph text="ABOUT" subtext="FULL STACK DEVELOPER & AI ENGINEER · JECRC CSE 9.16 CGPA" />
           <div className="mt-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
             <p className="font-mono text-xs sm:text-sm text-[var(--muted)]">

@@ -37,9 +37,9 @@ export function Hero({ onOpenTerminal }: HeroProps) {
   };
 
   return (
-    <section className="relative mx-auto max-w-[1360px] px-4 pt-4 pb-14 sm:px-6 md:pt-6 md:pb-20">
+    <section className="relative mx-auto max-w-[1360px] overflow-x-clip px-4 pt-2 pb-12 sm:px-6 md:pt-6 md:pb-20">
       {/* 1. Interactive ASCII Matrix Glyph Canvas Header */}
-      <div className="w-full border-b border-[var(--line)] pb-4 mb-8">
+      <div className="w-full border-b border-[var(--line)] pb-3 mb-6 md:pb-4 md:mb-8">
         <InteractiveGlyph words={["SHIVANG", "GUPTA"]} isHero={true} id="hero-glyph" />
       </div>
 
@@ -81,7 +81,7 @@ export function Hero({ onOpenTerminal }: HeroProps) {
         <div className="lg:col-span-5 flex justify-center lg:justify-end">
           <aside
             aria-label="Profile card"
-            className="relative w-full max-w-[380px] rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-6 pt-7 shadow-2xl transition-transform duration-300 hover:rotate-0 rotate-[-2.5deg]"
+            className="relative w-full max-w-[380px] rounded-2xl border border-[var(--line-strong)] bg-[var(--surface)] p-6 pt-7 shadow-2xl transition-transform duration-300 md:hover:rotate-0 md:rotate-[-2.5deg]"
             style={{
               boxShadow: "0 1px 0 var(--line), 0 30px 60px -32px var(--card-shadow, rgba(0,0,0,0.5))"
             }}

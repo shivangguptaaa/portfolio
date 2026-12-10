@@ -107,6 +107,10 @@ class GlyphRenderer {
         wake(1600);
       }
     });
+    addEvt(host, "pointercancel", () => {
+      this.pointer = null;
+      wake(1600);
+    });
     addEvt(host, "click", (e: MouseEvent) => {
       const p = getPos(e);
       this.pulse(p.x, p.y);
@@ -157,7 +161,8 @@ class GlyphRenderer {
       return;
     }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobile = width < 520;
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 3 : 2);
     this.w = width;
     this.h = height;
     this.dpr = dpr;
@@ -165,16 +170,18 @@ class GlyphRenderer {
     this.canvas.height = Math.round(height * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const r = width < 520 ? 7 : width < 1000 ? 8 : 9;
-    const c = Math.round(1.65 * r);
+    const r = width < 320 ? 3 : isMobile ? 4 : width < 1000 ? 8 : 9;
+    const c = isMobile ? Math.round(1.5 * r) : Math.round(1.65 * r);
     this.cw = r;
     this.ch = c;
-    this.fs = Math.round(0.8 * c);
+    this.fs = isMobile ? Math.max(4, Math.round(0.84 * c)) : Math.round(0.8 * c);
 
     const cols = Math.floor(width / r);
     const rows = Math.floor(height / c);
-    const offsetX = (width - cols * r) / 2 + r / 2;
-    const offsetY = (height - rows * c) / 2 + c / 2;
+    const padX = isMobile ? Math.floor((width - cols * r) / 2) : (width - cols * r) / 2;
+    const padY = isMobile ? Math.floor((height - rows * c) / 2) : (height - rows * c) / 2;
+    const offsetX = padX + r / 2;
+    const offsetY = padY + c / 2;
 
     const offscreen = document.createElement("canvas");
     offscreen.width = width;
@@ -196,6 +203,9 @@ class GlyphRenderer {
 
     let chosenArrangement = arrangements[0];
     let maxFontSize = 0;
+    const widthFill = isMobile ? 0.94 : 0.86;
+    const heightFill = isMobile ? 0.88 : 0.86;
+    const lineGapFactor = isMobile ? 0.17 : 0.15;
 
     arrangements.forEach((lines) => {
       let maxLineWidth = 0;
@@ -203,8 +213,8 @@ class GlyphRenderer {
         maxLineWidth = Math.max(maxLineWidth, offCtx.measureText(line).width);
       });
       const candidateSize = Math.min(
-        ((0.86 * width) / maxLineWidth) * 100,
-        (0.86 * height) / (lines.length * fontMetricHeight + (lines.length - 1) * 0.15)
+        ((widthFill * width) / maxLineWidth) * 100,
+        (heightFill * height) / (lines.length * fontMetricHeight + (lines.length - 1) * lineGapFactor)
       );
       if (candidateSize > maxFontSize) {
         maxFontSize = candidateSize;
@@ -237,20 +247,39 @@ class GlyphRenderer {
     const charIndices: number[] = [];
     let tokenIndex = 0;
 
+    const bgRowStep = isMobile ? 5 : 3;
+    const alphaThreshold = isMobile ? 85 : 70;
+
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
         const px = offsetX + col * r;
         const py = offsetY + row * c;
-        const alpha = imgData[((0 | py) * width + (0 | px)) * 4 + 3];
+        const cx = 0 | px;
+        const cy = 0 | py;
+        let alpha = imgData[(cy * width + cx) * 4 + 3];
 
-        if (alpha > 70) {
+        if (isMobile && alpha <= alphaThreshold) {
+          // Probe a small 3x3 neighborhood within the cell so thin horizontal/curved strokes don't drop out
+          for (let dy = -1; dy <= 1 && alpha <= alphaThreshold; dy++) {
+            const sy = cy + dy;
+            if (sy < 0 || sy >= height) continue;
+            for (let dx = -1; dx <= 1; dx++) {
+              const sx = cx + dx;
+              if (sx < 0 || sx >= width) continue;
+              const sample = imgData[(sy * width + sx) * 4 + 3];
+              if (sample > alpha) alpha = sample;
+            }
+          }
+        }
+
+        if (alpha > alphaThreshold) {
           posX.push(px);
           posY.push(py);
           isLetter.push(1);
           const char = TOKEN_STRING.charAt(tokenIndex++ % TOKEN_STRING.length);
           charIndices.push(CHAR_MAP[char] ?? 0);
-        } else if (row % 3 === 0) {
-          // Sparse background text every 3rd row only
+        } else if (row % bgRowStep === 0) {
+          // Sparse background text
           const bgChar = TOKEN_STRING.charAt((col + 13 * row) % TOKEN_STRING.length);
           if (bgChar !== "·") {
             posX.push(px);
@@ -313,7 +342,7 @@ class GlyphRenderer {
       getComputedStyle(document.documentElement).getPropertyValue("--accent") || "#ffb547";
 
     [mutedColor, fgColor, accentColor].forEach((color, rowIdx) => {
-      actx.font = (rowIdx ? "800 " : "400 ") + fs + "px " + fontMono;
+      actx.font = (rowIdx ? "700 " : "400 ") + fs + "px " + fontMono;
       actx.fillStyle = color;
       ATLAS_CHARS.forEach((char, charIdx) => {
         actx.fillText(char, charIdx * cw + cw / 2, rowIdx * ch + ch / 2 + 0.5);
